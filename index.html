@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- العنوان عادي عشان معاينة الرابط في الجوال ما تكشف المقلب -->
+<title>النتائج النهائية</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px; color: #fff;
+    background: linear-gradient(160deg, #1a0000 0%, #4a0d0d 60%, #8b0000 100%);
+  }
+  .card {
+    width: 100%; max-width: 420px; text-align: center;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 24px; padding: 30px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    animation: pop .45s ease-out;
+  }
+  .big { font-size: 84px; animation: shake .6s ease-in-out .3s; }
+  h1 { font-size: 34px; color: #ff6b6b; margin: 6px 0 10px; }
+  .sub { opacity: .92; line-height: 1.8; }
+  .flags { text-align: right; margin: 22px 0; display: grid; gap: 10px; }
+  .flag {
+    background: rgba(0,0,0,.3); border-right: 4px solid #ff6b6b;
+    border-radius: 10px; padding: 12px 14px; line-height: 1.6; font-size: 15px;
+  }
+  .flag b { display: block; color: #ffd166; }
+  .url {
+    display: block; margin-top: 4px; direction: ltr; text-align: left;
+    font-family: monospace; color: #ff9f9f; word-break: break-all;
+  }
+  .safe {
+    background: rgba(63,185,80,.15); border: 1px solid #3fb950; border-radius: 12px;
+    padding: 14px; line-height: 1.7; font-size: 15px;
+  }
+  .footer { margin-top: 18px; font-size: 15px; opacity: .9; }
+  @keyframes pop   { from { transform: scale(.85); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  @keyframes shake { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-12deg) } 75% { transform: rotate(12deg) } }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="big">😅</div>
+  <h1>تم الاحتيال عليك!</h1>
+  <p class="sub">لا تخاف، هذي تجربة توعوية وما أخذنا منك أي شي.<br>
+  بس لو كان باركود احتيال حقيقي، كانت الصفحة ممكن تطلب بياناتك أو بطاقتك.</p>
+
+  <div class="flags">
+    <div class="flag"><b>1. مسحت باركود ما تعرف وين يوديك</b>الباركود رابط مخفي، ما تقدر تقرأه بعينك.</div>
+    <div class="flag"><b>2. ما شفت الرابط قبل ما تفتحه</b>الكاميرا تعرض الرابط قبل الفتح. اقرأه أول.</div>
+    <div class="flag"><b>3. الفضول وصّلك</b>"شوف ترتيبك" وعد بشي تبيه، وهذا نفس أسلوب "شوف مين زار ملفك" و"استلم جائزتك".</div>
+    <div class="flag"><b>4. الرابط مو موقع رسمي</b>أنت الحين على:<span class="url" id="host"></span></div>
+  </div>
+
+  <div class="safe">🛡️ <b>Scam Shield</b> يكشف هالحيل في الرسائل والروابط قبل ما تضغط عليها.</div>
+
+  <p class="footer">فكّر قبل ما تمسح 🧠</p>
+</div>
+
+<script>
+  // يعرض الرابط اللي فتحه الزائر فعلاً. الصفحة ما ترسل أي بيانات لأي مكان.
+  document.getElementById("host").textContent = location.host + location.pathname;
+</script>
+</body>
+</html>
